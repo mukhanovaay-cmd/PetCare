@@ -99,20 +99,48 @@
   const ver = () => `<span class="ver">${svg('check', 3)}${t('verified')}</span>`;
 
   /* ---------- маскот: растущий щенок, 5 стадий ---------- */
-  function puppy(stage, size) {
+  function puppy(stage, size, live) {
     const D = '#06302F';
-    let s = `<svg width="${size}" height="${size}" viewBox="0 0 200 200" fill="none" aria-hidden="true">`;
-    if (stage >= 3) s += `<path d="M2 118 L40 82 L78 118 V182 H2 Z" fill="#E6E6FA" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><rect x="12" y="140" width="18" height="42" rx="4" fill="#0ABAB5" stroke="${D}" stroke-width="4"/>`;
-    s += `<ellipse cx="100" cy="186" rx="60" ry="8" fill="${D}" opacity="0.12"/>`;
-    if (stage >= 4) s += `<path d="M62 108 Q100 98 138 108 L184 184 Q100 198 16 184 Z" fill="#0ABAB5" stroke="${D}" stroke-width="4" stroke-linejoin="round"/>`;
-    s += `<path d="M146 142 Q172 128 166 104" stroke="${D}" stroke-width="5" stroke-linecap="round"/><ellipse cx="100" cy="146" rx="50" ry="40" fill="#FFDAB9" stroke="${D}" stroke-width="5"/><ellipse cx="100" cy="154" rx="26" ry="22" fill="#FFFACD"/><ellipse cx="78" cy="182" rx="15" ry="9" fill="#FFDAB9" stroke="${D}" stroke-width="4"/><ellipse cx="122" cy="182" rx="15" ry="9" fill="#FFDAB9" stroke="${D}" stroke-width="4"/>`;
-    if (stage >= 1) s += `<path d="M64 108 Q100 124 136 108 L138 122 Q100 138 62 122 Z" fill="#FFB6C1" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><path d="M116 122 L126 150 L110 148 L106 126 Z" fill="#FFB6C1" stroke="${D}" stroke-width="4" stroke-linejoin="round"/>`;
-    s += `<path d="M56 54 Q30 52 32 94 Q36 112 52 104 Q62 82 66 62 Z" fill="#F5B98A" stroke="${D}" stroke-width="5" stroke-linejoin="round"/><path d="M144 54 Q170 52 168 94 Q164 112 148 104 Q138 82 134 62 Z" fill="#F5B98A" stroke="${D}" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="74" r="46" fill="#FFDAB9" stroke="${D}" stroke-width="5"/><ellipse cx="100" cy="92" rx="24" ry="17" fill="#FFFACD"/><circle cx="80" cy="70" r="7" fill="${D}"/><circle cx="82.5" cy="67.5" r="2.4" fill="#fff"/><circle cx="120" cy="70" r="7" fill="${D}"/><circle cx="122.5" cy="67.5" r="2.4" fill="#fff"/><circle cx="68" cy="86" r="7" fill="#FFB6C1"/><circle cx="132" cy="86" r="7" fill="#FFB6C1"/><ellipse cx="100" cy="84" rx="8" ry="6" fill="${D}"/><path d="M92 96 Q96 101 100 96 Q104 101 108 96" stroke="${D}" stroke-width="4" stroke-linecap="round"/>`;
-    if (stage >= 2) s += `<path d="M164 46 C150 36 148 24 156 20 C161 17 164 21 164 24 C164 21 167 17 172 20 C180 24 178 36 164 46 Z" fill="#FFB6C1" stroke="${D}" stroke-width="4" stroke-linejoin="round"/>`;
-    if (stage >= 4) s += `<path d="M100 0 L107 15 L123 16 L111 26 L115 42 L100 33 L85 42 L89 26 L77 16 L93 15 Z" fill="#FFFACD" stroke="${D}" stroke-width="4" stroke-linejoin="round"/>`;
+    let s = `<svg class="pup${live ? ' live' : ''}" width="${size}" height="${size}" viewBox="0 0 200 200" fill="none" aria-hidden="true">`;
+    if (stage >= 3) s += `<g class="pp-new pp-house"><path d="M2 118 L40 82 L78 118 V182 H2 Z" fill="#E6E6FA" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><rect x="12" y="140" width="18" height="42" rx="4" fill="#0ABAB5" stroke="${D}" stroke-width="4"/></g>`;
+    s += `<ellipse class="pp-shadow" cx="100" cy="186" rx="60" ry="8" fill="${D}" opacity="0.12"/>`;
+    if (stage >= 4) s += `<path class="pp-new" d="M62 108 Q100 98 138 108 L184 184 Q100 198 16 184 Z" fill="#0ABAB5" stroke="${D}" stroke-width="4" stroke-linejoin="round"/>`;
+    s += `<g class="pp-body"><path class="pp-tail" d="M146 142 Q172 128 166 104" stroke="${D}" stroke-width="5" stroke-linecap="round"/><ellipse cx="100" cy="146" rx="50" ry="40" fill="#FFDAB9" stroke="${D}" stroke-width="5"/><ellipse cx="100" cy="154" rx="26" ry="22" fill="#FFFACD"/><ellipse cx="78" cy="182" rx="15" ry="9" fill="#FFDAB9" stroke="${D}" stroke-width="4"/><ellipse cx="122" cy="182" rx="15" ry="9" fill="#FFDAB9" stroke="${D}" stroke-width="4"/>`;
+    if (stage >= 1) s += `<g class="pp-new"><path d="M64 108 Q100 124 136 108 L138 122 Q100 138 62 122 Z" fill="#FFB6C1" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><path d="M116 122 L126 150 L110 148 L106 126 Z" fill="#FFB6C1" stroke="${D}" stroke-width="4" stroke-linejoin="round"/></g>`;
+    s += `<g class="pp-head"><path class="pp-earL" d="M56 54 Q30 52 32 94 Q36 112 52 104 Q62 82 66 62 Z" fill="#F5B98A" stroke="${D}" stroke-width="5" stroke-linejoin="round"/><path class="pp-earR" d="M144 54 Q170 52 168 94 Q164 112 148 104 Q138 82 134 62 Z" fill="#F5B98A" stroke="${D}" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="74" r="46" fill="#FFDAB9" stroke="${D}" stroke-width="5"/><ellipse cx="100" cy="92" rx="24" ry="17" fill="#FFFACD"/><g class="pp-eyes"><circle cx="80" cy="70" r="7" fill="${D}"/><circle cx="82.5" cy="67.5" r="2.4" fill="#fff"/><circle cx="120" cy="70" r="7" fill="${D}"/><circle cx="122.5" cy="67.5" r="2.4" fill="#fff"/></g><circle cx="68" cy="86" r="7" fill="#FFB6C1"/><circle cx="132" cy="86" r="7" fill="#FFB6C1"/><ellipse cx="100" cy="84" rx="8" ry="6" fill="${D}"/><path d="M92 96 Q96 101 100 96 Q104 101 108 96" stroke="${D}" stroke-width="4" stroke-linecap="round"/></g></g>`;
+    if (stage >= 2) s += `<path class="pp-new pp-heart" d="M164 46 C150 36 148 24 156 20 C161 17 164 21 164 24 C164 21 167 17 172 20 C180 24 178 36 164 46 Z" fill="#FFB6C1" stroke="${D}" stroke-width="4" stroke-linejoin="round"/>`;
+    if (stage >= 4) s += `<path class="pp-new pp-star" d="M100 0 L107 15 L123 16 L111 26 L115 42 L100 33 L85 42 L89 26 L77 16 L93 15 Z" fill="#FFFACD" stroke="${D}" stroke-width="4" stroke-linejoin="round"/>`;
     return s + '</svg>';
   }
-
+  /* ---------- радость щенка: прыжок, сердечки, полоска XP, рост ---------- */
+  const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lastJoy() { try { const j = JSON.parse(sessionStorage.getItem('pc_joy') || 'null'); sessionStorage.removeItem('pc_joy'); return j; } catch (e) { return null; } }
+  function lvAt(xp) { let i = 0; LV.forEach((l, k) => { if (xp >= l.xp) i = k; }); const n = LV[i + 1]; return { i, pct: n ? Math.round(((xp - LV[i].xp) / (n.xp - LV[i].xp)) * 100) : 100 }; }
+  function joyBlock(size) {
+    const j = lastJoy(); const li = levelInfo();
+    const from = j ? lvAt(j.from) : { i: li.i, pct: li.pct };
+    return { j, html: `<div class="joy" data-from="${from.i}" data-to="${li.i}" data-p0="${from.pct}" data-p1="${li.pct}" data-size="${size}"><div class="joy-pup">${puppy(from.i, size, true)}</div><div class="joy-hearts" aria-hidden="true"></div>
+      <div class="joy-lv"><b class="joy-name">${esc(tr(LV[from.i].sub))}</b> · <span class="joy-xp">${j ? j.from : S.xp}</span> XP${j ? ` <span class="joy-plus">+${S.xp - j.from}</span>` : ''}</div><div class="bar" style="height:12px;margin:8px auto 0;max-width:240px"><i class="joy-bar" style="width:${from.pct}%"></i></div><p class="joy-up" hidden>${['Новый уровень!', 'Жаңа деңгей!', 'Level up!'][L()]}</p></div>` };
+  }
+  function runJoy(delay) {
+    const el = document.querySelector('.joy'); if (!el) return;
+    const p1 = +el.dataset.p1, to = +el.dataset.to, from = +el.dataset.from;
+    const fin = () => { el.querySelector('.joy-bar').style.width = p1 + '%'; el.querySelector('.joy-xp').textContent = S.xp; el.querySelector('.joy-name').textContent = tr(LV[to].sub); if (to > from) { el.querySelector('.joy-pup').innerHTML = puppy(to, +el.dataset.size, true); el.querySelector('.joy-up').hidden = false; } };
+    if (reduced()) return fin();
+    setTimeout(() => {
+      const pup = el.querySelector('.joy-pup'); pup.classList.add('jump');
+      const hb = el.querySelector('.joy-hearts');
+      hb.innerHTML = Array.from({ length: 7 }, (_, i) => `<i style="--dx:${(i - 3) * 22}px;--d:${i * 70}ms">❤</i>`).join('');
+      const xpEl = el.querySelector('.joy-xp'), a = +xpEl.textContent, t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / 900); xpEl.textContent = Math.round(a + (S.xp - a) * k); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+      const bar = el.querySelector('.joy-bar');
+      if (to > from) {
+        bar.style.width = '100%';
+        setTimeout(() => { pup.classList.remove('jump'); pup.innerHTML = puppy(to, +el.dataset.size, true); pup.classList.add('grow'); el.querySelector('.joy-name').textContent = tr(LV[to].sub); el.querySelector('.joy-up').hidden = false; bar.style.transition = 'none'; bar.style.width = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = ''; bar.style.width = p1 + '%'; })); }, 1000);
+      } else bar.style.width = p1 + '%';
+    }, delay || 0);
+  }
   /* ---------- уровни и тихие награды ---------- */
   const LV = PC.LEVELS;
   function levelInfo() {
@@ -126,6 +154,7 @@
   let toastT;
   function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1600); }
   function award(kind, label) {
+    try { sessionStorage.setItem('pc_joy', JSON.stringify({ from: S.xp, kind })); } catch (e) {}
     S.xp += XP[kind] || 0;
     S.hist.unshift({ kind, label, at: Date.now() });
     S.hist = S.hist.slice(0, 30);
@@ -311,7 +340,7 @@
     const li = levelInfo(), f = urgent(), p = petOfDay();
     frame({ tab: 'home', body: `
       <h2>${t('hi')}</h2>
-      <a class="card mini-pet" href="#/me" style="margin-top:12px">${puppy(li.i, 64)}<div style="flex:1"><p class="muted" style="margin:0">${t('yourPet')}</p><h3>${esc(tr(li.cur.sub))} · ${S.xp} XP</h3><div class="bar" style="margin-top:6px;height:10px"><i style="width:${li.pct}%"></i></div></div></a>
+      <a class="card mini-pet" href="#/me" style="margin-top:12px">${puppy(li.i, 72, true)}<div style="flex:1"><p class="muted" style="margin:0">${t('yourPet')}</p><h3>${esc(tr(li.cur.sub))} · ${S.xp} XP</h3><div class="bar" style="margin-top:6px;height:10px"><i style="width:${li.pct}%"></i></div></div></a>
       <p class="muted" style="margin:18px 0 8px;font-weight:800">${t('today')}</p>
       ${fundCard(f, true)}
       <div class="row2" style="margin-top:12px"><a class="card" href="#/stories" style="background:var(--teal)"><h3>${['Истории после помощи','Көмектен кейінгі оқиғалар','Stories after help'][L()]}</h3><p class="muted" style="margin:4px 0 0;color:var(--ink)">${['Реальные, из СМИ','Нақты, БАҚ-тан','Real, from the media'][L()]}</p></a><a class="card" href="#/facts" style="background:var(--lav)"><h3>${['Почему это важно','Бұл неге маңызды','Why it matters'][L()]}</h3><p class="muted" style="margin:4px 0 0;color:var(--ink)">${['Цифры 2019–2026','2019–2026 сандары','Numbers 2019–2026'][L()]}</p></a></div>
@@ -324,7 +353,7 @@
     const fl = q.f || 'all';
     const list = PC.PETS.filter((p) => fl === 'all' || (fl === 'dog' && p.kind === 'dog') || (fl === 'cat' && p.kind === 'cat') || SH[p.sh].city === fl);
     const fb = [['all', t('all')], ['dog', t('dogs')], ['cat', t('cats')], ...Object.keys(CITY).filter((c) => PC.PETS.some((p) => SH[p.sh].city === c)).map((c) => [c, cityName(c)])].map(([v, lab]) => `<button data-filter="${v}" aria-pressed="${v === fl}">${esc(lab)}</button>`).join('');
-    frame({ tab: 'pets', body: `<h2>${t('pets')}</h2><a class="card" href="#/match" style="background:var(--pink);display:flex;gap:12px;align-items:center;margin:8px 0 12px"><span style="width:44px;height:44px;border-radius:22px;background:var(--white);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:800 14px Manrope;flex:none">ИИ</span><div><h3>${t('aiTitle')}</h3><p class="muted" style="margin:2px 0 0;color:var(--ink)">${t('aiSub')}</p></div></a><p class="muted" style="margin:0 0 8px">${t('demo')}</p><div class="filter" role="group">${fb}</div><div class="grid">${list.map(petCard).join('')}</div>`,
+    frame({ tab: 'pets', body: `<h2>${t('pets')}</h2><a class="card" href="#/meet" style="background:var(--teal);display:flex;gap:12px;align-items:center;margin:8px 0 0"><span class="mini-stack" aria-hidden="true"><img src="${PC.PETS[1].photo}" alt=""><img src="${PC.PETS[0].photo}" alt=""></span><div><h3>${['Знакомство', 'Танысу', 'Meet'][L()]}</h3><p class="muted" style="margin:2px 0 0;color:var(--ink)">${['Листайте анкеты, как стопку карточек', 'Анкеталарды карточкалар сияқты парақтаңыз', 'Swipe through profiles'][L()]}</p></div></a><a class="card" href="#/match" style="background:var(--pink);display:flex;gap:12px;align-items:center;margin:8px 0 12px"><span style="width:44px;height:44px;border-radius:22px;background:var(--white);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:800 14px Manrope;flex:none">ИИ</span><div><h3>${t('aiTitle')}</h3><p class="muted" style="margin:2px 0 0;color:var(--ink)">${t('aiSub')}</p></div></a><p class="muted" style="margin:0 0 8px">${t('demo')}</p><div class="filter" role="group">${fb}</div><div class="grid">${list.map(petCard).join('')}</div>`,
       cta: `<a class="btn adopt" href="#/match">${t('aiTitle')}</a>` });
   };
   V.pet = (q, id) => {
@@ -394,14 +423,31 @@
       <p class="note" style="margin-top:16px">${t('payNote')}</p>`,
       cta: `<button class="btn money" id="pay">${t('pay')}</button>` });
     $('#view').onclick = (e) => { const b = e.target.closest('[data-a]'); if (!b) return; amt = +b.dataset.a; document.querySelectorAll('[data-a]').forEach((x) => x.setAttribute('aria-pressed', x === b)); $('#aerr').hidden = true; };
-    $('#pay').onclick = () => { try { sessionStorage.setItem('pc_pet', q.pet || ''); } catch (e) {} if (!amt) { $('#aerr').hidden = false; $('#aerr').scrollIntoView({ block: 'center' }); return; } award('fund', `${mon ? tr(T.monthly) : tr(T.hFund)}: ${fmt(amt)}`); go(`#/thanks/${id}`); };
+    $('#pay').onclick = () => { try { sessionStorage.setItem('pc_pet', q.pet || ''); } catch (e) {} if (!amt) { $('#aerr').hidden = false; $('#aerr').scrollIntoView({ block: 'center' }); return; } try { sessionStorage.setItem('pc_amt', amt); } catch (e) {} award('fund', `${mon ? tr(T.monthly) : tr(T.hFund)}: ${fmt(amt)}`); go(`#/thanks/${id}`); };
   };
   V.thanks = (q, id) => {
-    const li = levelInfo();
+    const f = FUND[id]; if (!f) return go('#/funds');
+    let amt = 0; try { amt = +sessionStorage.getItem('pc_amt') || 0; } catch (e) {}
+    const r0 = f.raised, r1 = Math.min(f.goal, f.raised + amt), p0 = Math.round(r0 / f.goal * 100), p1 = Math.round(r1 / f.goal * 100);
+    const jb = joyBlock(150);
+    const D = '#06302F';
+    const bag = `<svg width="64" height="84" viewBox="0 0 80 180" aria-hidden="true"><path d="M8 70 Q8 54 20 52 L60 52 Q72 54 72 70 L76 168 Q76 176 68 176 L12 176 Q4 176 4 168 Z" fill="#FFB6C1" stroke="${D}" stroke-width="5"/><path d="M20 52 L24 40 L56 40 L60 52" fill="#FFB6C1" stroke="${D}" stroke-width="5" stroke-linejoin="round"/><ellipse cx="40" cy="118" rx="12" ry="10" fill="${D}"/><circle cx="26" cy="100" r="5" fill="${D}"/><circle cx="35" cy="92" r="5" fill="${D}"/><circle cx="45" cy="92" r="5" fill="${D}"/><circle cx="54" cy="100" r="5" fill="${D}"/></svg>`;
+    const bowl = `<svg width="150" height="70" viewBox="0 0 150 70" aria-hidden="true"><ellipse class="kibble" cx="75" cy="22" rx="50" ry="12" fill="#F5B98A" stroke="${D}" stroke-width="4"/><path d="M8 22 H142 L128 62 Q75 72 22 62 Z" fill="#0ABAB5" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><text x="75" y="50" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="14" fill="${D}">${esc(SH[f.sh].name).slice(0, 18)}</text></svg>`;
     frame({ tab: 'funds', back: `#/fund/${id}`, title: t('thanks'), body: `
-      <div style="text-align:center;padding-top:24px">${puppy(li.i, 160)}<h2>${t('thanks')}</h2><p class="muted" style="font-size:15px">${t('thanksT')}</p></div>
-      <ol class="steps card" style="margin-top:16px">${T.stepsR.map((x, i) => `<li class="${i < 2 ? 'done' : i === 2 ? 'now' : ''}"><i>${i < 2 ? '✓' : i + 1}</i>${esc(tr(x))}</li>`).join('')}</ol>`,
+      <div class="fly-scene" aria-hidden="true"><div class="fly-bag">${bag}</div><div class="fly-bowl">${bowl}</div><div class="paws"></div></div>
+      <div class="card" style="margin-top:4px"><p class="muted" style="margin:0 0 6px">${esc(tr(f.title))}</p><div class="bar"><i class="fund-bar" style="width:${p0}%"></i></div><p class="muted" style="margin:8px 0 0"><b class="fund-pct" style="color:var(--ink)">${p0}%</b> · ${amt ? `<b style="color:var(--ink)">+${fmt(amt)}</b> · ` : ''}${['ещё на шаг ближе к цели', 'мақсатқа бір қадам жақын', 'one step closer'][L()]}</p></div>
+      <div style="text-align:center;margin-top:14px">${jb.html}<h2 style="margin-top:6px">${t('thanks')}</h2><p class="muted" style="font-size:15px">${t('thanksT')}</p></div>
+      <ol class="steps card" style="margin-top:10px">${T.stepsR.map((x, i) => `<li class="${i < 2 ? 'done' : i === 2 ? 'now' : ''}"><i>${i < 2 ? '✓' : i + 1}</i>${esc(tr(x))}</li>`).join('')}</ol>`,
       cta: `<a class="btn money" href="#/report/${id}?after=1">${['Что произошло после помощи','Көмектен кейін не өзгерді','What happened next'][L()]}</a>` });
+    const finBar = () => { $('.fund-bar').style.width = p1 + '%'; $('.fund-pct').textContent = p1 + '%'; };
+    if (reduced()) { finBar(); runJoy(0); return; }
+    const sc = $('.fly-scene'); sc.classList.add('go');
+    setTimeout(() => {
+      finBar();
+      $('.paws').innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="--a:${-170 + i * 30}deg;--r:${70 + (i % 3) * 26}px;--c:${['#FFB6C1', '#0ABAB5', '#E6E6FA', '#FFDAB9'][i % 4]}">${puppyIcon().replace('fill="#06302F"', 'fill="currentColor"')}</i>`).join('');
+      sc.classList.add('burst');
+    }, 900);
+    runJoy(1500);
   };
   function delivered(w) {
     const D = '#06302F';
@@ -463,16 +509,28 @@
     if (!v || !SH[v.sh]) return go('#/shelters');
     const s = SH[v.sh];
     frame({ tab: 'shelters', back: `#/shelter/${s.id}`, title: ['Заявка отправлена', 'Өтінім жіберілді', 'Request sent'][L()], body: `
-      <div style="text-align:center;padding-top:16px">${puppy(levelInfo().i, 130)}<h2>${['Вы записаны!', 'Сіз жазылдыңыз!', 'You’re booked!'][L()]}</h2></div>
+      <div style="text-align:center;padding-top:16px">${joyBlock(130).html}<h2>${['Вы записаны!', 'Сіз жазылдыңыз!', 'You’re booked!'][L()]}</h2></div>
       <div class="card"><dl class="kv" style="margin:0"><dt>${t('shelter')}</dt><dd>${esc(s.name)}</dd><dt>${['Задача', 'Тапсырма', 'Task'][L()]}</dt><dd>${esc(v.task)}</dd><dt>${['Когда', 'Қашан', 'When'][L()]}</dt><dd>${esc(v.date)}, ${esc(v.time)}</dd><dt>${t('address')}</dt><dd>${esc(tr(s.addr))}</dd></dl></div>
       <ol class="steps card" style="margin-top:12px"><li class="done"><i>✓</i>${['Заявка отправлена приюту','Өтінім панажайға жіберілді','Request sent to shelter'][L()]}</li><li class="now"><i>2</i>${['Приют подтвердит в течение дня', 'Панажай бір күн ішінде растайды', 'Shelter confirms within a day'][L()]}</li><li><i>3</i>${['Напоминание за день до визита','Келуден бір күн бұрын еске саламыз','Reminder a day before'][L()]}</li></ol>`,
       cta: `<a class="btn sec" href="#/">${t('toHome')}</a>` });
+    runJoy(300);
   };
+  /* ---------- карта Казахстана: 7 городов ---------- */
+  const KZ_OUT = [[46.5,48.5],[47.5,50.4],[48.8,50.8],[50.8,51.6],[52.3,51.8],[55.6,50.6],[57,51.1],[59.5,50.6],[61,50.8],[61.6,51.3],[60,52],[61,52.9],[61.2,53.9],[65.2,54.6],[68.2,55],[70.8,55.2],[73.4,54],[76.8,54.3],[78,53.3],[80,51],[82.8,51],[85.2,49.6],[87.3,49.1],[85.5,47],[83,47.2],[82.4,45.4],[80,44.9],[80.5,42.3],[79,42.8],[74.4,43.2],[71.2,42.7],[70.9,42.2],[69,41.4],[68.4,40.6],[66.6,41.1],[66,42.9],[61.9,43.5],[58.6,45.6],[55.9,45],[55.9,41.3],[53,42],[52.7,41.7],[52.4,42.9],[51.3,43.2],[50.8,44.6],[51.3,45.3],[53,45.3],[53,46.8],[51.2,47],[49.2,46.4],[48.6,46.6],[48,47.7]];
+  const CITY_LL = { ast: [71.43, 51.13], alm: [76.89, 43.24], shy: [69.6, 42.3], kar: [73.1, 49.8], pav: [76.95, 52.29], kos: [63.62, 53.21], ukg: [82.6, 49.95] };
+  const kzX = (lon) => (lon - 45.5) * 6.7, kzY = (lat) => (55.8 - lat) * 10;
+  const LBL = { ast: [-11, 4, 'end'], kar: [-11, 6, 'end'], pav: [0, -12, 'middle'], kos: [0, -12, 'middle'], ukg: [-20, 22, 'middle'], alm: [0, 21, 'middle'], shy: [-11, 4, 'end'] };
+  function kzMap(active) {
+    const path = 'M' + KZ_OUT.map(([a, b]) => `${kzX(a).toFixed(1)} ${kzY(b).toFixed(1)}`).join(' L') + ' Z';
+    const dots = Object.keys(CITY_LL).map((c, i) => { const [a, b] = CITY_LL[c], x = kzX(a), y = kzY(b), n = PC.SHELTERS.filter((s) => s.city === c).length, on = active === c;
+      return `<a href="#/shelters?c=${c}" aria-label="${esc(cityName(c))}: ${n}" class="kz-city${on ? ' on' : ''}" style="--d:${i * 0.35}s"><circle class="kz-pulse" cx="${x}" cy="${y}" r="7"/><circle cx="${x}" cy="${y}" r="${on ? 9 : 7}" fill="${on ? '#FFB6C1' : '#0ABAB5'}" stroke="#06302F" stroke-width="2.5"/><text x="${x}" y="${y + 3.6}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#06302F">${n}</text><text x="${x + LBL[c][0]}" y="${y + LBL[c][1]}" text-anchor="${LBL[c][2]}" font-size="10.5" font-weight="800" fill="#06302F" paint-order="stroke" stroke="#E6E6FA" stroke-width="3">${esc(cityName(c))}</text></a>`; }).join('');
+    return `<div class="card kz" style="margin:4px 0 12px;padding:10px 10px 6px"><svg viewBox="0 -4 285 164" width="100%" role="group" aria-label="${['Карта приютов', 'Панажайлар картасы', 'Shelter map'][L()]}" font-family="Manrope,sans-serif"><path d="${path}" fill="#E6E6FA" stroke="#06302F" stroke-width="2.5" stroke-linejoin="round"/>${dots}</svg><p class="muted" style="margin:0;font-size:12px;text-align:center">${['13 приютов · 7 городов · нажмите на город', '13 панажай · 7 қала · қаланы басыңыз', '13 shelters · 7 cities · tap a city'][L()]}</p></div>`;
+  }
   V.shelters = (q) => {
     const c = q.c || 'all';
     const list = PC.SHELTERS.filter((s) => c === 'all' || s.city === c);
     const fb = [['all', t('all')], ...Object.keys(CITY).map((x) => [x, cityName(x)])].map(([v, lab]) => `<button data-city="${v}" aria-pressed="${v === c}">${esc(lab)}</button>`).join('');
-    frame({ tab: 'shelters', body: `<h2>${t('shelters')}</h2><a class="card" href="#/forshelters" style="background:var(--lav);margin:8px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>${t('forSh')}</h3><p class="muted" style="margin:2px 0 0">${t('voices')} · ${t('forShSub')}</p></div><span style="font-size:22px;font-weight:800">›</span></a><div class="filter" role="group">${fb}</div><div class="stack">${list.map((s) => `<a class="card" href="#/shelter/${s.id}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>${esc(s.name)}</h3><span class="chip">${esc(cityName(s.city))}</span></div><p class="muted" style="margin:6px 0">${esc(tr(s.focus))}</p>${ver()}</a>`).join('')}</div>`,
+    frame({ tab: 'shelters', body: `<h2>${t('shelters')}</h2><a class="card" href="#/forshelters" style="background:var(--lav);margin:8px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>${t('forSh')}</h3><p class="muted" style="margin:2px 0 0">${t('voices')} · ${t('forShSub')}</p></div><span style="font-size:22px;font-weight:800">›</span></a>${kzMap(c)}<div class="filter" role="group">${fb}</div><div class="stack">${list.map((s) => `<a class="card" href="#/shelter/${s.id}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>${esc(s.name)}</h3><span class="chip">${esc(cityName(s.city))}</span></div><p class="muted" style="margin:6px 0">${esc(tr(s.focus))}</p>${ver()}</a>`).join('')}</div>`,
       cta: `<a class="btn vol" href="#/volunteer/${list[0].id}">${t('volunteer')}</a>` });
   };
   V.shelter = (q, id) => {
@@ -492,10 +550,11 @@
     const li = levelInfo();
     const BG = PC.BADGES.filter((b) => ['first', 'heart', 'ready', 'vol', 'fund', 's7'].includes(b.id));
     frame({ tab: 'me', body: `
-      <div style="text-align:center;padding-top:8px">${puppy(li.i, 170)}<p class="muted" style="margin:4px 0 0">${t('level')}</p><h2 style="margin:2px 0">${esc(tr(li.cur.sub))}</h2>
+      <div style="text-align:center;padding-top:8px">${puppy(li.i, 170, true)}<p class="muted" style="margin:4px 0 0">${t('level')}</p><h2 style="margin:2px 0">${esc(tr(li.cur.sub))}</h2>
       <div class="bar" style="margin:10px 20px 6px"><i style="width:${li.pct}%"></i></div><p class="muted" style="margin:0">${S.xp} XP${li.next ? ` · ${li.next.xp - S.xp} XP ${t('toNext')} ${li.next.name}` : ''}</p></div>
       <h3 style="margin-top:22px">${t('history')}</h3>
       ${S.hist.length ? `<ul class="hist">${S.hist.map((h) => `<li><span>${esc(h.label)}</span><span class="muted">${new Date(h.at).toLocaleDateString('ru-RU')}</span></li>`).join('')}</ul>` : `<p class="muted">${t('emptyHist')}</p>`}
+      ${S.fav.filter((x) => PET[x]).length ? `<h3 style="margin-top:22px">${['Хочу познакомиться', 'Танысқым келеді', 'Want to meet'][L()]}</h3><div class="grid" style="margin-top:10px">${S.fav.filter((x) => PET[x]).map((x) => petCard(PET[x])).join('')}</div>` : ''}
       <h3 style="margin-top:22px">${t('badges')}</h3><p class="muted" style="margin:2px 0 12px">${t('quiet')}</p>
       <div class="badges">${BG.map((b) => `<div class="badge ${S.badges.includes(b.id) ? '' : 'off'}"><i>${b.e}</i>${esc(tr(b.t))}</div>`).join('')}</div>
       <h3 style="margin-top:22px">${['Цвет = действие', 'Түс = әрекет', 'Colour = action'][L()]}</h3><div class="legend"><span style="background:var(--pink)">${['Помочь деньгами','Қаражатпен көмектесу','Give money'][L()]}</span><span style="background:var(--teal)">${['Взять питомца','Жануар асырап алу','Adopt'][L()]}</span><span style="background:var(--lav)">${['Волонтёрство', 'Волонтёрлік', 'Volunteer'][L()]}</span></div>`,
@@ -503,6 +562,44 @@
   };
 
 
+  /* ---------- знакомство: стопка анкет, свайп ---------- */
+  V.meet = () => {
+    const seen = new Set(); let order = PC.PETS.map((p) => p.id);
+    const LBL = { yes: ['Познакомиться', 'Танысу', 'Meet'], no: ['Дальше', 'Келесі', 'Next'] };
+    frame({ tab: 'pets', back: '#/pets', title: ['Знакомство', 'Танысу', 'Meet'][L()], body: `
+      <p class="muted" style="margin:0 0 10px">${['Листайте анкеты: вправо — хочу познакомиться, влево — дальше. Понравившиеся сохраняются в профиле.', 'Анкеталарды парақтаңыз: оңға — танысқым келеді, солға — келесі. Ұнағандары профильде сақталады.', 'Swipe right to meet, left for next. Likes are saved in your profile.'][L()]}</p>
+      <div class="deck" id="deck"></div><div id="deckEnd"></div>`,
+      cta: `<div class="row2"><button class="btn sec" id="mNo" style="white-space:nowrap;font-size:15px">✕ ${tr(LBL.no)}</button><button class="btn adopt" id="mYes" style="white-space:nowrap;font-size:15px">❤ ${tr(LBL.yes)}</button></div>` });
+    const deck = $('#deck');
+    const cardHtml = (p) => `<div class="mcard" data-id="${p.id}"><img src="${p.photo}" alt="${esc(tr(p.name))}" draggable="false"><span class="stamp yes">${['ЗНАКОМЛЮСЬ', 'ТАНЫСАМЫН', 'MEET'][L()]}</span><span class="stamp no">${['ДАЛЬШЕ', 'КЕЛЕСІ', 'NEXT'][L()]}</span><div class="minfo"><h3>${esc(tr(p.name))} <span class="muted" style="font-weight:700">· ${esc(tr(p.age))}</span></h3><p class="muted" style="margin:2px 0 6px">${esc(SH[p.sh].name)} · ${esc(cityName(SH[p.sh].city))}</p><div class="chips" style="margin:0">${p.traits.slice(0, 3).map((x) => `<span class="chip">${esc(tr(x))}</span>`).join('')}</div></div></div>`;
+    const render = () => {
+      const left = order.filter((x) => !seen.has(x)).slice(0, 3);
+      deck.innerHTML = left.slice().reverse().map((id) => cardHtml(PET[id])).join('');
+      deck.style.display = left.length ? '' : 'none';
+      if (!left.length) {
+        const fav = S.fav.filter((x) => PET[x]);
+        $('#cta').innerHTML = `<a class="btn adopt" href="#/pets">${['К анкетам', 'Анкеталарға', 'All pets'][L()]}</a>`;
+        $('#deckEnd').innerHTML = `<div class="card" style="text-align:center">${puppy(levelInfo().i, 90, true)}<h3>${['Вы посмотрели всех', 'Барлығын көрдіңіз', 'You’ve seen everyone'][L()]}</h3><p class="muted">${fav.length ? ['Хотите познакомиться:', 'Танысқыңыз келеді:', 'You’d like to meet:'][L()] : ['Попробуйте ИИ-подбор', 'ЖИ-іріктеуді қолданып көріңіз', 'Try AI matching'][L()]}</p></div>${fav.length ? `<div class="grid" style="margin-top:10px">${fav.map((x) => petCard(PET[x])).join('')}</div>` : ''}`;
+      }
+      bind();
+    };
+    const decide = (yes) => {
+      const top = deck.querySelector('.mcard:last-child'); if (!top || top.dataset.busy) return;
+      top.dataset.busy = '1'; const id = top.dataset.id;
+      if (yes && !S.fav.includes(id)) { S.fav.push(id); award('fav', `${['Хочу познакомиться', 'Танысқым келеді', 'Want to meet'][L()]}: ${tr(PET[id].name)}`); try { sessionStorage.removeItem('pc_joy'); } catch (e) {} }
+      top.style.transition = 'transform .35s ease-in, opacity .35s'; top.style.transform = `translate(${yes ? 520 : -520}px, 40px) rotate(${yes ? 24 : -24}deg)`; top.style.opacity = '0';
+      setTimeout(() => { seen.add(id); render(); }, reduced() ? 0 : 320);
+    };
+    function bind() {
+      const top = deck.querySelector('.mcard:last-child'); if (!top) return;
+      let x0 = 0, y0 = 0, dx = 0, drag = false;
+      top.onpointerdown = (e) => { drag = true; x0 = e.clientX; y0 = e.clientY; top.setPointerCapture(e.pointerId); top.style.transition = 'none'; };
+      top.onpointermove = (e) => { if (!drag) return; dx = e.clientX - x0; const dy = (e.clientY - y0) * 0.3; top.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx / 14}deg)`; top.style.setProperty('--yes', Math.max(0, Math.min(1, dx / 90))); top.style.setProperty('--no', Math.max(0, Math.min(1, -dx / 90))); };
+      top.onpointerup = top.onpointercancel = () => { if (!drag) return; drag = false; if (Math.abs(dx) > 90) decide(dx > 0); else { top.style.transition = 'transform .3s cubic-bezier(.3,1.6,.5,1)'; top.style.transform = ''; top.style.setProperty('--yes', 0); top.style.setProperty('--no', 0); } dx = 0; };
+    }
+    $('#mYes').onclick = () => decide(true); $('#mNo').onclick = () => decide(false);
+    render();
+  };
   V.match = () => {
     const ans = {};
     frame({ tab: 'pets', back: '#/pets', title: t('aiTitle'), body: `
@@ -517,7 +614,12 @@
       if (REQ.some((k) => !ans[k])) { $('#merr').hidden = false; $('#merr').scrollIntoView({ block: 'center' }); return; }
       const text = $('#mtext').value.trim();
       $('#mgo').disabled = true; $('#mgo').textContent = t('aiSearching');
-      const res = await aiMatch(Object.assign({}, ans), text);
+      const pool = PC.PETS.slice(0, 6);
+      $('#view').innerHTML = `<div class="sniff"><h2>${t('aiSearching')}</h2><p class="muted">${['Сверяем ваши ответы с анкетами 13 приютов', 'Жауаптарыңызды 13 панажай анкеталарымен салыстырамыз', 'Matching your answers with 13 shelters'][L()]}</p>
+        <div class="sniff-row">${pool.map((p, i) => `<img src="${p.photo}" alt="" style="--i:${i}">`).join('')}<div class="sniff-pup">${puppy(levelInfo().i, 86, true)}</div></div>
+        <div class="sniff-dots" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
+      $('#view').scrollTop = 0;
+      const [res] = await Promise.all([aiMatch(Object.assign({}, ans), text), new Promise((r) => setTimeout(r, reduced() ? 0 : 2600))]);
       try { sessionStorage.setItem('pc_match', JSON.stringify(res)); } catch (e) { window.__pcMatch = res; }
       go('#/matchres');
     };
@@ -528,8 +630,9 @@
     const best = res.picks[0];
     frame({ tab: 'pets', back: '#/match', title: t('aiResult'), body: `
       <h2>${t('aiResult')}</h2><p class="note">${res.ai ? t('aiByClaude') : t('aiLocal')}</p>
-      <div class="stack" style="margin-top:12px">${res.picks.map((x) => { const p = PET[x.id]; return `<a class="card" href="#/pet/${p.id}" style="display:flex;gap:12px;align-items:flex-start"><img src="${p.photo}" alt="" style="width:88px;height:88px;border-radius:16px;object-fit:cover;border:2px solid var(--ink);flex:none"><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>${esc(tr(p.name))}</h3><span class="chip" style="background:var(--teal)">${x.score}% ${t('match')}</span></div><p class="muted" style="margin:4px 0">${esc(tr(p.age))} · ${esc(SH[p.sh].name)}</p><div class="chips" style="margin:6px 0 0">${x.why.map((w) => `<span class="chip">${esc(w)}</span>`).join('')}</div></div></a>`; }).join('')}</div>`,
+      <div class="stack" style="margin-top:12px">${res.picks.map((x, k) => { const p = PET[x.id]; return `<a class="card rise" href="#/pet/${p.id}" style="display:flex;gap:12px;align-items:flex-start;--k:${k}"><img src="${p.photo}" alt="" style="width:88px;height:88px;border-radius:16px;object-fit:cover;border:2px solid var(--ink);flex:none"><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>${esc(tr(p.name))}</h3><span class="chip" style="background:var(--teal)"><b class="cnt" data-n="${x.score}">${x.score}</b>% ${t('match')}</span></div><p class="muted" style="margin:4px 0">${esc(tr(p.age))} · ${esc(SH[p.sh].name)}</p><div class="chips" style="margin:6px 0 0">${x.why.map((w) => `<span class="chip">${esc(w)}</span>`).join('')}</div></div></a>`; }).join('')}</div>`,
       cta: `<a class="btn adopt" href="#/pet/${best.id}">${t('aiMeet')}</a>` });
+    if (!reduced()) document.querySelectorAll('.cnt').forEach((el, k) => { const n = +el.dataset.n; el.textContent = '0'; const t0 = performance.now() + k * 180; const st = (t) => { const q = Math.max(0, Math.min(1, (t - t0) / 1100)); el.textContent = Math.round(n * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); });
   };
   V.stories = () => {
     frame({ tab: 'home', back: '#/', title: ['Истории после помощи', 'Көмектен кейінгі оқиғалар', 'Stories after help'][L()], body: `
@@ -569,6 +672,17 @@
     const fb = e.target.closest('[data-filter]'); if (fb) { go(`#/pets?f=${fb.dataset.filter}`); return; }
     const cb = e.target.closest('[data-city]'); if (cb) { go(`#/shelters?c=${cb.dataset.city}`); }
   });
+  /* ---------- заставка при первом входе ---------- */
+  (function splash() {
+    let seen = false; try { seen = localStorage.getItem('pc_splash') === '1'; localStorage.setItem('pc_splash', '1'); } catch (e) {}
+    if (seen || reduced()) return;
+    const el = document.createElement('div'); el.className = 'splash'; el.setAttribute('aria-hidden', 'true');
+    const paw = puppyIcon().replace('width="20" height="20"', 'width="44" height="44"');
+    el.innerHTML = `<div class="splash-paws">${Array.from({ length: 7 }, (_, i) => `<i style="--i:${i};left:${8 + i * 12}%;top:${78 - i * 9 + (i % 2 ? 4 : -4)}%">${paw}</i>`).join('')}</div><div class="splash-logo"><div class="splash-pup">${puppy(0, 120, true)}</div><b>Pet Care</b><span>${['Помогать — просто', 'Көмектесу — оңай', 'Helping made simple'][L()]}</span></div>`;
+    $('#phone').appendChild(el);
+    const bye = () => { el.classList.add('out'); setTimeout(() => el.remove(), 400); };
+    el.onclick = bye; setTimeout(bye, 1900);
+  })();
   window.addEventListener('hashchange', route);
   document.documentElement.lang = ['ru', 'kk', 'en'][S.lang];
   route();
