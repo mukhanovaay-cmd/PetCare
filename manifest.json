@@ -1,0 +1,12 @@
+{
+  "name": "Pet Care",
+  "short_name": "Pet Care",
+  "description": "Помогать бездомным животным просто, прозрачно и каждый день",
+  "start_url": "app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFACD",
+  "theme_color": "#0ABAB5",
+  "lang": "ru",
+  "icons": [{ "src": "app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
